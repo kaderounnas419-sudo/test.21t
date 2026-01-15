@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ثانوية يطو بن أحمد</title>
+
+  <!-- مكتبة أيقونات Font Awesome لاستخدام أيقونة إنستغرام -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --bg:#0f172a;        /* خلفية داكنة */
+      --card:#111827;      /* لون البطاقة */
+      --text:#e5e7eb;      /* نص فاتح */
+      --accent:#22c55e;    /* لون مميز */
+      --muted:#9ca3af;     /* نص ثانوي */
+      --ig:#e1306c;        /* لون إنستغرام */
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Cairo", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 70% -10%, #1f2937 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    header{
+      padding:24px 20px;
+      text-align:center;
+    }
+    .title{
+      font-weight:800;
+      font-size:clamp(28px, 5vw, 44px);
+      letter-spacing:0.5px;
+    }
+    .subtitle{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:clamp(14px, 2.5vw, 18px);
+    }
+
+    main{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .card{
+      width:min(900px, 92vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px;
+      padding:28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .event-line{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      margin-bottom:22px;
+    }
+    .event-name{
+      font-size:clamp(18px, 3vw, 22px);
+      font-weight:700;
+    }
+    .event-date{
+      color:var(--muted);
+      font-size:clamp(14px, 2.5vw, 16px);
+    }
+
+    .countdown{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:14px;
+    }
+
+    .unit{
+      background: var(--card);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:14px;
+      padding:18px 14px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .value{
+      font-size:clamp(28px, 6vw, 48px);
+      font-weight:800;
+      line-height:1;
+      color:#ffffff;
+    }
+    .label{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:clamp(12px, 2.5vw, 14px);
+      letter-spacing:0.6px;
+    }
+
+    .accent-bar{
+      position:absolute;
+      inset:auto 0 0 0;
+      height:4px;
+      background: linear-gradient(90deg, #06b6d4, var(--accent));
+      opacity:0.9;
+    }
+
+    .hint{
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    footer{
+      text-align:center;
+      padding:18px 12px 28px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .social{
+      margin-top:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+    }
+    .social a{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      text-decoration:none;
+      color:var(--text);
+      background: rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:10px 14px;
+      border-radius:12px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .social a:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(255,255,255,0.18);
+    }
+    .social i.fa-instagram{
+      color:var(--ig);
+      font-size:22px;
+    }
+    .social .label{
+      color:var(--muted);
+      font-size:14px;
+      margin:0;
+    }
+
+    /* استجابة للشاشات الصغيرة */
+    @media (max-width:640px){
+      .countdown{ grid-template-columns: repeat(2, 1fr); }
+      .event-line{ flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">ثانوية يطو بن أحمد</div>
+    <div class="subtitle">   صح في باك  </div>
+  </header>
+
+  <main>
+    <section class="card" aria-label="العد التنازلي">
+      <div class="event-line">
+        <div class="event-name">الحدث القادم</div>
+        <div class="event-date" id="eventDateText">—</div>
+      </div>
+
+      <div class="countdown" id="countdown">
+        <div class="unit">
+          <div class="value" id="days">0</div>
+          <div class="label">أيام</div>
+          <div class="accent-bar"></div>
+        </div>
+        <div class="unit">
+          <div class="value" id="hours">0</div>
+          <div class="label">ساعات</div>
+          <div class="accent-bar"></div>
+        </div>
+        <div class="unit">
+          <div class="value" id="minutes">0</div>
+          <div class="label">دقائق</div>
+          <div class="accent-bar"></div>
+        </div>
+        <div class="unit">
+          <div class="value" id="seconds">0</div>
+          <div class="label">ثوانٍ</div>
+          <div class="accent-bar"></div>
+        </div>
+      </div>
+--
+      <div class="hint" id="statusHint">يتم التحديث كل ثانية تلقائيًا.</div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 — ثانوية يطو بن أحمد
+    <div class="social">
+      <a href="https://www.instagram.com/daka_oun_16?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستغرام">
+        <i class="fa-brands fa-instagram"></i>
+        <span class="label">عبزهنا تعرف شكون صنع سيت </span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // === إعداد التاريخ المستهدف ===
+    // عدّل التاريخ والوقت هنا حسب رغبتك (التنسيق: YYYY-MM-DDTHH:MM:SS)
+  // === إعداد التاريخ المستهدف ===
+const targetDateString = "2026-06-14T08:32:20"; // وقت محلي
+
+
+    // === وظائف مساعدة ===
+    const pad2 = n => String(n).padStart(2, "0");
+
+    function formatDateForDisplay(date){
+      const opts = { year: 'numeric', month: 'long', day: 'numeric', hour:'2-digit', minute:'2-digit' };
+      return new Intl.DateTimeFormat('ar', opts).format(date);
+    }
+
+    // === منطق العد التنازلي ===
+    const eventDateText = document.getElementById("eventDateText");
+    const daysEl    = document.getElementById("days");
+    const hoursEl   = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const statusHint= document.getElementById("statusHint");
+
+    const targetDate = new Date(targetDateString);
+
+    // عرض التاريخ المستهدف
+    eventDateText.textContent = "حتى: " + formatDateForDisplay(targetDate);
+
+    function updateCountdown(){
+      const now = new Date();
+      const diffMs = targetDate - now;
+
+      if (isNaN(targetDate.getTime())){
+        statusHint.textContent = "تنبيه: التاريخ المحدد غير صالح. رجاءً عدّل المتغير targetDateString.";
+        return;
+      }
+
+      if (diffMs <= 0){
+        daysEl.textContent    = "0";
+        hoursEl.textContent   = "0";
+        minutesEl.textContent = "0";
+        secondsEl.textContent = "0";
+        statusHint.textContent = "انتهى العد التنازلي!";
+        return;
+      }
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days    = Math.floor(totalSeconds / (60 * 60 * 24));
+      const hours   = Math.floor((totalSeconds % (60 * 60 * 24)) / (60 * 60));
+      const minutes = Math.floor((totalSeconds % (60 * 60)) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent    = days;
+      hoursEl.textContent   = pad2(hours);
+      minutesEl.textContent = pad2(minutes);
+      secondsEl.textContent = pad2(seconds);
+      statusHint.textContent = "يتم التحديث كل ثانية تلقائيًا.";
+    }
+
+    // تحديث فوري ثم كل ثانية
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
